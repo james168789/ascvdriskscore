@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in ASCVD Prediction: A Deep Dive Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: The infographic is structured as a compelling narrative journey to make the complex topic digestible. It starts with a hook ("The Silent Threat"), explains the core issue ("Why Old Tools Fail"), dives into the science ("Decoding the Blueprint"), and then personalizes the experience with an interactive Gemini-powered risk explainer ("Explore a Sample Risk Profile"). It then details the proposed solution ("The AI Revolution"), grounds it in a real-world context ("Pioneering in Thailand"), and concludes with an actionable, Gemini-powered feature ("The Future of Prevention"). This flow builds knowledge systematically, using AI to make the information both personal and practical. -->
+    <!-- Visualization & Content Choices: 
+        - Big Numbers (Section 1): Goal: Inform. Large text to convey the scale of the FH underdiagnosis problem. Method: HTML/CSS.
+        - Risk Calculator Comparison (Section 2): Goal: Compare. A visual metaphor using styled HTML cards. Method: HTML/Tailwind.
+        - Monogenic vs. Polygenic Risk (Section 3): Goal: Compare/Organize. Interactive HTML/CSS/JS tabs.
+        - Risk Re-stratification Chart (Section 3): Goal: Compare/Inform. An interactive Chart.js bar chart demonstrating the "twofold increased risk" finding. Method: Chart.js/Canvas.
+        - **Gemini Risk Explainer (Section 4)**: Goal: Inform/Personalize. User-driven inputs (sliders, checkboxes) trigger a Gemini API call to generate a simplified, educational explanation of a hypothetical risk profile. Method: Gemini API.
+        - AI Development Flowchart (Section 5): Goal: Organize. A simplified diagram of the AI model creation process. Method: HTML/Tailwind.
+        - Case Study Section (Section 6): Goal: Inform/Organize. Text and typography highlighting the Thai cohort study. Method: HTML/Tailwind.
+        - **Gemini Health Tips (Section 7)**: Goal: Inform/Action. A button triggers a Gemini API call to generate actionable, preventative lifestyle tips, reinforcing the final theme of the infographic. Method: Gemini API.
+        - All visualizations are interactive and designed to be focal points, strictly adhering to the NO SVG/Mermaid constraint. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #073B4C; /* Dark Blue */
+        }
+        .vibrant-text { color: #118AB2; } /* Blue */
+        .accent-bg { background-color: #FFD166; } /* Yellow */
+        .highlight-text { color: #06D6A0; } /* Green */
+        .danger-text { color: #FF6B6B; } /* Red */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            height: 40vh;
+            max-height: 450px;
+        }
+        .gemini-output {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+        .gemini-output strong {
+            color: #073B4C;
+        }
+         .gemini-output ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #118AB2;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-4 md:px-8">
+
+        <section id="hero" class="text-center py-16 md:py-24">
+            <h1 class="text-4xl md:text-6xl font-bold vibrant-text mb-4">The Silent Threat</h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700">Atherosclerotic Cardiovascular Disease (ASCVD) is a leading cause of death worldwide. For millions, the risk is dramatically amplified by a hidden genetic condition: Familial Hypercholesterolemia (FH).</p>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="card p-8">
+                    <p class="text-6xl font-bold danger-text">1 in 250</p>
+                    <p class="mt-4 text-lg text-gray-600">People have FH, a monogenic disorder causing lifelong high cholesterol.</p>
+                </div>
+                <div class="card p-8">
+                    <p class="text-6xl font-bold danger-text">>90%</p>
+                    <p class="mt-4 text-lg text-gray-600">Of FH patients are undiagnosed, missing the window for early, life-saving prevention.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="problem" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">Why Old Tools Fail</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-12">Traditional risk calculators are designed for the general population. When applied to FH patients, they dangerously underestimate the true, lifelong risk.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+                <div class="card p-8 border-l-8 border-gray-300">
+                    <h3 class="font-bold text-2xl mb-2">Traditional Assessment</h3>
+                    <p class="text-gray-600">Calculates a 10-year risk based on factors like age and blood pressure. For a young FH patient, this often results in a "low risk" score.</p>
+                    <div class="mt-4 text-2xl font-bold text-gray-400">Result: Perceived Low Risk</div>
+                </div>
+                <div class="card p-8 border-l-8 border-red-500">
+                    <h3 class="font-bold text-2xl mb-2">The FH Reality</h3>
+                    <p class="text-gray-600">Accounts for the cumulative genetic burden from birth. The actual risk is significantly, often exponentially, higher than the calculation suggests.</p>
+                    <div class="mt-4 text-2xl font-bold danger-text">Result: Actual High Risk</div>
+                </div>
+            </div>
+             <p class="text-center mt-12 text-lg text-gray-700 max-w-3xl mx-auto">This "risk gap" means patients miss out on aggressive preventative care, leading to preventable heart attacks and strokes decades early.</p>
+        </section>
+
+        <section id="genetics" class="py-16 md:py-24 bg-white rounded-2xl">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">Decoding the Blueprint</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-12">Genetic risk isn't simple. It's a combination of powerful "monogenic" mutations and the subtle, cumulative effect of a "polygenic" background.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start max-w-6xl mx-auto">
+                <div class="p-6">
+                    <div class="flex border-b mb-6">
+                        <button id="monogenic-btn" class="flex-1 py-3 font-semibold border-b-4 border-blue-500 text-blue-600">Monogenic Risk</button>
+                        <button id="polygenic-btn" class="flex-1 py-3 font-semibold text-gray-500">Polygenic Risk</button>
+                    </div>
+                    <div id="monogenic-content">
+                        <h3 class="font-bold text-2xl mb-2">🧬 The "Big Hit"</h3>
+                        <p class="text-gray-600">Caused by a single, high-impact gene mutation (e.g., in LDLR, APOB, PCSK9). This is the primary driver of disease in FH, causing a massive increase in risk from birth. It's definitive and powerful.</p>
+                    </div>
+                    <div id="polygenic-content" class="hidden">
+                        <h3 class="font-bold text-2xl mb-2">🎲 The Sum of Small Effects</h3>
+                        <p class="text-gray-600">Calculated from thousands of common genetic variants, each with a tiny effect. A Polygenic Risk Score (PRS) summarizes this background risk, explaining why two FH patients with the same mutation can have different outcomes.</p>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold text-center mb-4">The Power of Integration</h3>
+                    <p class="text-center text-gray-600 mb-4">For FH patients, combining these risks is key. A high PRS can <span class="font-bold danger-text">double the risk</span> of an event compared to an FH patient with a low PRS.</p>
+                    <div class="chart-container">
+                        <canvas id="riskStratificationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gemini-risk-profiler" class="py-16 md:py-24">
+            <div class="text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">Explore a Sample Risk Profile ✨</h2>
+                 <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-12">Use the controls below to create a hypothetical profile, then ask the Gemini model to provide a simplified, educational explanation of these risk factors. <span class="font-bold">This is for educational purposes only and is not medical advice.</span></p>
+            </div>
+            <div class="card p-8 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                    <div>
+                        <label for="age-slider" class="font-semibold">Age: <span id="age-value">40</span></label>
+                        <input id="age-slider" type="range" min="20" max="80" value="40" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <div>
+                        <label for="ldl-slider" class="font-semibold">LDL-C Level (mg/dL): <span id="ldl-value">160</span></label>
+                        <input id="ldl-slider" type="range" min="70" max="300" value="160" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <div class="flex items-center">
+                        <input id="family-history-check" type="checkbox" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="family-history-check" class="ml-2">Family history of early heart disease?</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="fh-mutation-check" type="checkbox" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="fh-mutation-check" class="ml-2">Known FH (monogenic) mutation?</label>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button id="generate-explanation-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">Generate AI Explanation</button>
+                </div>
+                <div id="gemini-explanation-output" class="mt-6 p-6 bg-slate-100 rounded-lg min-h-[150px]">
+                    <p class="text-gray-500">Your AI-generated explanation will appear here...</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ai" class="py-16 md:py-24 bg-white rounded-2xl">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">The AI Revolution</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-12">Artificial Intelligence can process vast, complex datasets to create highly accurate, personalized prediction models—shifting medicine from reactive to proactive.</p>
+            </div>
+            <div class="card p-8 max-w-6xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-8">Building a Predictive Model</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="text-center p-4">
+                        <div class="text-4xl mb-2">📊</div>
+                        <h4 class="font-bold">1. Data Integration</h4>
+                        <p class="text-sm text-gray-600">Combine clinical data, EMRs, lab results, and genetic data (mono & polygenic).</p>
+                    </div>
+                    <div class="text-4xl font-bold vibrant-text hidden md:block">&rarr;</div>
+                    <div class="text-4xl font-bold vibrant-text md:hidden">&darr;</div>
+                    <div class="text-center p-4">
+                        <div class="text-4xl mb-2">🤖</div>
+                        <h4 class="font-bold">2. Model Training</h4>
+                        <p class="text-sm text-gray-600">AI algorithms learn the complex, non-linear patterns linking data to ASCVD events.</p>
+                    </div>
+                    <div class="text-4xl font-bold vibrant-text hidden md:block">&rarr;</div>
+                     <div class="text-4xl font-bold vibrant-text md:hidden">&darr;</div>
+                    <div class="text-center p-4">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <h4 class="font-bold">3. Personalized Prediction</h4>
+                        <p class="text-sm text-gray-600">The model generates a precise, individualized risk score and event probability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section id="thailand" class="py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                 <div>
+                    <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">Pioneering in Thailand</h2>
+                    <p class="text-lg text-gray-700 mb-6">A major challenge for AI in medicine is <span class="font-bold">generalizability</span>. Models trained on one population often perform poorly on others. To ensure equity, we need diverse data.</p>
+                    <p class="text-lg text-gray-700">A proposed pioneering study aims to develop a novel AI model specifically for <span class="font-bold">Thai patients with FH</span>. By building a localized, unbiased model, this research directly tackles health disparities and paves the way for truly global precision medicine.</p>
+                </div>
+                <div class="card p-8 text-center accent-bg">
+                     <p class="text-5xl mb-4">🇹🇭</p>
+                    <h3 class="text-3xl font-bold text-gray-800">Building for Equity</h3>
+                    <p class="mt-4 text-xl text-gray-700">This focus ensures that the benefits of AI are accessible and effective for all, not just the populations that are already well-represented in research.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="future" class="py-16 md:py-24 bg-white rounded-2xl">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold vibrant-text mb-4">The Future of Prevention</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-12">The journey requires overcoming hurdles but promises a future where we don't just treat disease—we proactively prevent it based on each person's unique blueprint.</p>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                 <div class="text-center p-4">
+                    <p class="text-4xl mb-2">🤝</p>
+                    <h3 class="text-xl font-bold mb-2">Building Trust</h3>
+                    <p class="text-gray-600">Using Explainable AI (XAI) to open the "black box" and ensure clinicians can understand and trust AI-driven recommendations.</p>
+                </div>
+                <div class="text-center p-4">
+                    <p class="text-4xl mb-2">🛡️</p>
+                    <h3 class="text-xl font-bold mb-2">Ensuring Privacy</h3>
+                    <p class="text-gray-600">Adhering to strict ethical guidelines, data anonymization, and robust security to protect patient information is non-negotiable.</p>
+                </div>
+                 <div class="text-center p-4">
+                    <p class="text-4xl mb-2">❤️</p>
+                    <h3 class="text-xl font-bold mb-2">Empowering Health</h3>
+                    <p class="text-gray-600">Ultimately, this research empowers clinicians and patients with actionable insights to safeguard heart health, leading to longer, healthier lives.</p>
+                </div>
+            </div>
+            <div class="card p-8 mt-16 max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-4">Generate Proactive Health Tips ✨</h3>
+                <p class="text-center text-gray-600 mb-6">Ask the Gemini model for some general, heart-healthy lifestyle suggestions that can help manage cardiovascular risk.</p>
+                <div class="text-center">
+                    <button id="generate-tips-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">Generate Tips</button>
+                </div>
+                <div id="gemini-tips-output" class="mt-6 p-6 bg-slate-100 rounded-lg min-h-[150px]">
+                     <p class="text-gray-500">Your AI-generated tips will appear here...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const monogenicBtn = document.getElementById('monogenic-btn');
+    const polygenicBtn = document.getElementById('polygenic-btn');
+    const monogenicContent = document.getElementById('monogenic-content');
+    const polygenicContent = document.getElementById('polygenic-content');
+    const activeClasses = ['border-blue-500', 'text-blue-600'];
+    const inactiveClasses = ['text-gray-500'];
+
+    monogenicBtn.addEventListener('click', () => {
+        monogenicContent.classList.remove('hidden');
+        polygenicContent.classList.add('hidden');
+        monogenicBtn.classList.add(...activeClasses);
+        monogenicBtn.classList.remove(...inactiveClasses);
+        polygenicBtn.classList.remove(...activeClasses);
+        polygenicBtn.classList.add(...inactiveClasses);
+        polygenicBtn.style.borderColor = 'transparent';
+    });
+
+    polygenicBtn.addEventListener('click', () => {
+        polygenicContent.classList.remove('hidden');
+        monogenicContent.classList.add('hidden');
+        polygenicBtn.classList.add(...activeClasses);
+        polygenicBtn.classList.remove(...inactiveClasses);
+        monogenicBtn.classList.remove(...activeClasses);
+        monogenicBtn.classList.add(...inactiveClasses);
+        monogenicBtn.style.borderColor = 'transparent';
+    });
+
+    const ctx = document.getElementById('riskStratificationChart').getContext('2d');
+    const riskChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [['FH Patients with', 'Low PRS'], ['FH Patients with', 'High PRS']],
+            datasets: [{
+                label: 'Baseline Monogenic Risk',
+                data: [1, 1],
+                backgroundColor: '#118AB2', // Blue
+                barPercentage: 0.6,
+            }, {
+                label: 'Added Polygenic Risk',
+                data: [0, 1],
+                backgroundColor: '#FF6B6B', // Red
+                barPercentage: 0.6,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Polygenic Risk Score Re-stratifies Risk'
+                },
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    title: {
+                        display: true,
+                        text: 'Relative ASCVD Event Risk'
+                    },
+                     ticks: {
+                        callback: function(value) {
+                            return value + 'x';
+                        }
+                    }
+                },
+                y: {
+                    stacked: true,
+                }
+            }
+        }
+    });
+
+    const ageSlider = document.getElementById('age-slider');
+    const ageValue = document.getElementById('age-value');
+    const ldlSlider = document.getElementById('ldl-slider');
+    const ldlValue = document.getElementById('ldl-value');
+    
+    ageSlider.addEventListener('input', (e) => ageValue.textContent = e.target.value);
+    ldlSlider.addEventListener('input', (e) => ldlValue.textContent = e.target.value);
+
+    const generateExplanationBtn = document.getElementById('generate-explanation-btn');
+    const explanationOutput = document.getElementById('gemini-explanation-output');
+    const generateTipsBtn = document.getElementById('generate-tips-btn');
+    const tipsOutput = document.getElementById('gemini-tips-output');
+    
+    const apiKey = ""; 
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+    function formatGeminiResponse(text) {
+        let html = text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/^\* (.*$)/gm, '<li>$1</li>');
+
+        if (html.includes('<li>')) {
+            html = '<ul>' + html + '</ul>';
+        }
+        return html;
+    }
+
+    async function callGeminiAPI(prompt, outputElement, buttonElement) {
+        outputElement.innerHTML = '<div class="flex justify-center items-center"><div class="loader"></div></div>';
+        buttonElement.disabled = true;
+        buttonElement.classList.add('opacity-50', 'cursor-not-allowed');
+
+        const payload = { contents: [{ parts: [{ text: prompt }] }] };
+        
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`API error: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                outputElement.innerHTML = formatGeminiResponse(candidate.content.parts[0].text);
+            } else {
+                outputElement.textContent = 'Sorry, the AI could not generate a response. Please try again.';
+            }
+        } catch (error) {
+            outputElement.textContent = 'An error occurred while fetching the AI response. Please check your connection and try again.';
+        } finally {
+            buttonElement.disabled = false;
+            buttonElement.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+    }
+    
+    generateExplanationBtn.addEventListener('click', () => {
+        const age = ageValue.textContent;
+        const ldl = ldlValue.textContent;
+        const hasFamilyHistory = document.getElementById('family-history-check').checked;
+        const hasFhMutation = document.getElementById('fh-mutation-check').checked;
+
+        let prompt = `Act as a health educator. Based on the principles of cardiovascular risk, provide a simple, educational explanation for a hypothetical person with the following profile. DO NOT PROVIDE MEDICAL ADVICE. Keep the tone encouraging and focus on explaining the concepts.
+
+        **Hypothetical Profile:**
+        * Age: ${age}
+        * LDL-C Level: ${ldl} mg/dL
+        * Family history of early heart disease: ${hasFamilyHistory ? 'Yes' : 'No'}
+        * Known Familial Hypercholesterolemia (FH) monogenic mutation: ${hasFhMutation ? 'Yes' : 'No'}
+
+        **Your explanation should:**
+        1.  Start with a clear disclaimer that this is educational and not medical advice.
+        2.  Explain what LDL-C is (the "bad" cholesterol) and why a level of ${ldl} is significant.
+        3.  If a family history is present, explain why that's an important factor.
+        4.  If an FH mutation is present, explain that this is a "monogenic" factor that causes high cholesterol from birth, making early management important.
+        5.  Conclude with a positive, empowering statement about how understanding these factors is the first step to proactive health management.
+        
+        Use simple language and format with bolding for key terms.`;
+
+        callGeminiAPI(prompt, explanationOutput, generateExplanationBtn);
+    });
+
+    generateTipsBtn.addEventListener('click', () => {
+        const prompt = `Act as a health and wellness coach. Generate a list of 5 general, actionable, and encouraging heart-healthy lifestyle tips. For each tip, provide a brief (1-2 sentence) explanation of why it's beneficial. The tone should be positive and empowering. Do not give medical advice. Format the response as a simple list with bolded titles for each tip.`;
+        callGeminiAPI(prompt, tipsOutput, generateTipsBtn);
+    });
+
+});
+</script>
+</body>
+</html>
+
